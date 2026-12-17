@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress | Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Progress Dashboard */
+
+        .progress-card {
+            background: white;
+            padding: 28px;
+            margin: 22px 0;
+            border-radius: 18px;
+            border: 1px solid #eee9fa;
+            box-shadow: 0 5px 20px rgba(60,40,120,0.06);
+        }
+
+        .progress-card h2 {
+            color: #30244b;
+            margin-bottom: 20px;
+        }
+
+        /* Circular Progress */
+
+        .circle-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .progress-circle {
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            background: conic-gradient(
+                #7046d3 0deg,
+                #e9e3f5 0deg
+            );
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.8s ease;
+        }
+
+        .circle-inner {
+            width: 155px;
+            height: 155px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .progress-number {
+            font-size: 38px;
+            font-weight: 800;
+            color: #7046d3;
+        }
+
+        .circle-inner p {
+            color: #888;
+            font-size: 13px;
+        }
+
+        .progress-message {
+            text-align: center;
+            color: #777;
+            margin-top: 10px;
+        }
+
+        /* Statistics */
+
+        .progress-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .progress-stat {
+            padding: 22px 10px;
+            border-radius: 14px;
+            text-align: center;
+            background: #f3efff;
+        }
+
+        .progress-stat:nth-child(2) {
+            background: #e0f8eb;
+        }
+
+        .progress-stat:nth-child(3) {
+            background: #fff0df;
+        }
+
+        .progress-stat h3 {
+            font-size: 30px;
+            color: #7046d3;
+            margin-bottom: 6px;
+        }
+
+        .progress-stat:nth-child(2) h3 {
+            color: #20a464;
+        }
+
+        .progress-stat:nth-child(3) h3 {
+            color: #e58b24;
+        }
+
+        .progress-stat p {
+            color: #666;
+            font-size: 13px;
+        }
+
+        /* Category Progress */
+
+        .category-box {
+            margin: 22px 0;
+        }
+
+        .category-heading {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            color: #40365c;
+            font-weight: 600;
+        }
+
+        .category-track {
+            height: 13px;
+            background: #eeeaf6;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .category-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 20px;
+            transition: width 0.8s ease;
+        }
+
+        .study-fill {
+            background: linear-gradient(90deg, #7046d3, #a17bea);
+        }
+
+        .work-fill {
+            background: linear-gradient(90deg, #e58b24, #ffc46b);
+        }
+
+        .personal-fill {
+            background: linear-gradient(90deg, #20a464, #6ed69d);
+        }
+
+        .category-detail {
+            color: #888;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .progress-tip {
+            padding: 20px;
+            border-radius: 14px;
+            background: linear-gradient(120deg, #eee8ff, #e5f4ff);
+            color: #55447c;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        @media(max-width: 600px) {
+            .progress-stats {
+                gap: 8px;
+            }
+
+            .progress-stat {
+                padding: 17px 5px;
+            }
+
+            .progress-stat h3 {
+                font-size: 23px;
+            }
+
+            .progress-stat p {
+                font-size: 11px;
+            }
+
+            .progress-circle {
+                width: 165px;
+                height: 165px;
+            }
+
+            .circle-inner {
+                width: 135px;
+                height: 135px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>My Progress 📊</h1>
+        <p>Track your productivity and celebrate your achievements.</p>
+    </header>
+
+    <!-- Navigation -->
+
+    <nav class="main-nav">
+        <a href="index.html">Dashboard</a>
+        <a href="tasks.html">My Tasks</a>
+        <a href="progress.html" class="active">Progress</a>
+        <a href="about.html">About</a>
+    </nav>
+
+    <!-- Overall Progress -->
+
+    <section class="progress-card">
+
+        <h2>🎯 Overall Completion</h2>
+
+        <div class="circle-container">
+
+            <div class="progress-circle" id="progressCircle">
+
+                <div class="circle-inner">
+
+                    <div class="progress-number" id="percentage">
+                        0%
+                    </div>
+
+                    <p>Completed</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <p class="progress-message" id="progressMessage">
+            Start adding tasks to track your progress!
+        </p>
+
+    </section>
+
+    <!-- Task Statistics -->
+
+    <section class="progress-card">
+
+        <h2>📈 Task Summary</h2>
+
+        <div class="progress-stats">
+
+            <div class="progress-stat">
+                <h3 id="totalTasks">0</h3>
+                <p>Total Tasks</p>
+            </div>
+
+            <div class="progress-stat">
+                <h3 id="completedTasks">0</h3>
+                <p>Completed</p>
+            </div>
+
+            <div class="progress-stat">
+                <h3 id="pendingTasks">0</h3>
+                <p>Pending</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Category Progress -->
+
+    <section class="progress-card">
+
+        <h2>📂 Category Breakdown</h2>
+
+        <div class="category-box">
+
+            <div class="category-heading">
+                <span>📚 Study</span>
+                <span id="studyCount">0 / 0</span>
+            </div>
+
+            <div class="category-track">
+                <div class="category-fill study-fill"
+                    id="studyBar"></div>
+            </div>
+
+            <p class="category-detail" id="studyPercent">0% completed</p>
+
+        </div>
+
+        <div class="category-box">
+
+            <div class="category-heading">
+                <span>💼 Work</span>
+                <span id="workCount">0 / 0</span>
+            </div>
+
+            <div class="category-track">
+                <div class="category-fill work-fill"
+                    id="workBar"></div>
+            </div>
+
+            <p class="category-detail" id="workPercent">0% completed</p>
+
+        </div>
+
+        <div class="category-box">
+
+            <div class="category-heading">
+                <span>🏠 Personal</span>
+                <span id="personalCount">0 / 0</span>
+            </div>
+
+            <div class="category-track">
+                <div class="category-fill personal-fill"
+                    id="personalBar"></div>
+            </div>
+
+            <p class="category-detail" id="personalPercent">0% completed</p>
+
+        </div>
+
+    </section>
+
+    <section class="progress-tip">
+        <h3>💜 Keep Going!</h3>
+        <p>Every completed task brings you one step closer to your goals.</p>
+    </section>
+
+</div>
+
+<script>
+
+    // Load and display task progress
+
+    function updateProgress() {
+
+        let tasks = [];
+
+        try {
+            tasks = JSON.parse(
+                localStorage.getItem("myTasks") || "[]"
+            );
+
+            if (!Array.isArray(tasks)) {
+                tasks = [];
+            }
+
+        } catch {
+            tasks = [];
+        }
+
+        const total = tasks.length;
+
+        const completed = tasks.filter(
+            task => task.completed
+        ).length;
+
+        const pending = total - completed;
+
+        const percentage = total === 0
+            ? 0
+            : Math.round((completed / total) * 100);
+
+        // Overall statistics
+
+        document.getElementById("totalTasks").textContent = total;
+
+        document.getElementById("completedTasks").textContent = completed;
+
+        document.getElementById("pendingTasks").textContent = pending;
+
+        // Circular progress
+
+        document.getElementById("percentage").textContent =
+            percentage + "%";
+
+        document.getElementById("progressCircle").style.background =
+            `conic-gradient(#7046d3 ${percentage * 3.6}deg, #e9e3f5 0deg)`;
+
+        // Progress message
+
+        document.getElementById("progressMessage").textContent =
+            total === 0
+                ? "Start adding tasks to track your progress!"
+                : percentage === 100
+                    ? "Amazing! You completed all your tasks! 🎉"
+                    : "Keep going! You are making progress. 💪";
+
+        // Category progress
+
+        updateCategory("Study", "studyCount", "studyBar", "studyPercent");
+
+        updateCategory("Work", "workCount", "workBar", "workPercent");
+
+        updateCategory("Personal", "personalCount", "personalBar", "personalPercent");
+
+    }
+
+    // Update individual category bars
+
+    function updateCategory(name, countId, barId, percentId) {
+
+        const tasks = JSON.parse(
+            localStorage.getItem("myTasks") || "[]"
+        );
+
+        const categoryTasks = tasks.filter(
+            task => task.category === name
+        );
+
+        const total = categoryTasks.length;
+
+        const completed = categoryTasks.filter(
+            task => task.completed
+        ).length;
+
+        const percentage = total === 0
+            ? 0
+            : Math.round((completed / total) * 100);
+
+        document.getElementById(countId).textContent =
+            `${completed} / ${total}`;
+
+        document.getElementById(barId).style.width =
+            percentage + "%";
+
+        document.getElementById(percentId).textContent =
+            percentage + "% completed";
+    }
+
+    // Initial update
+
+    updateProgress();
+
+    // Update when another tab changes task data
+
+    window.addEventListener("storage", updateProgress);
+
+</script>
+
+</body>
+</html>

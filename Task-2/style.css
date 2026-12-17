@@ -1,0 +1,520 @@
+
+/* =================================
+   GLOBAL STYLING
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #21104b, #39217c, #1766a5);
+    background-attachment: fixed;
+    color: #263238;
+    min-height: 100vh;
+    padding: 35px 20px;
+}
+
+/* =================================
+   MAIN CONTAINER
+================================= */
+
+.container {
+    max-width: 1100px;
+    width: 100%;
+    margin: auto;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
+}
+
+/* =================================
+   HEADER
+================================= */
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    font-size: 36px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #6938d3, #168bd4);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #85839a;
+    font-size: 15px;
+}
+
+/* =================================
+   NAVIGATION BAR
+================================= */
+
+.main-nav {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 12px !important;
+    flex-wrap: wrap;
+    padding: 12px;
+    margin: 25px 0 30px !important;
+    background: #f5f2ff;
+    border-radius: 15px;
+}
+
+.main-nav a {
+    text-decoration: none !important;
+    color: #65558c !important;
+    background: transparent !important;
+    padding: 12px 22px !important;
+    border-radius: 10px !important;
+    font-size: 14px;
+    font-weight: 650;
+    transition: all 0.3s ease;
+}
+
+.main-nav a:hover {
+    background: #e8e0ff !important;
+    color: #6239c5 !important;
+    transform: translateY(-2px);
+}
+
+.main-nav a.active {
+    background: linear-gradient(135deg, #7046d3, #3986d5) !important;
+    color: white !important;
+    box-shadow: 0 5px 15px rgba(91, 66, 190, 0.22);
+}
+
+/* =================================
+   DASHBOARD WELCOME
+================================= */
+
+.dashboard-welcome {
+    padding: 22px 25px;
+    margin-bottom: 25px;
+    border-radius: 16px;
+    background: linear-gradient(120deg, #f0eaff, #e9f5ff);
+}
+
+.dashboard-welcome h2 {
+    color: #34265d;
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.dashboard-welcome p {
+    color: #77718d;
+    font-size: 14px;
+}
+
+/* =================================
+   TASK FORM
+================================= */
+
+.task-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin: 25px 0;
+}
+
+.task-form h2 {
+    width: 100%;
+    color: #30244b;
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+input, select {
+    padding: 15px;
+    border: 1px solid #e3e0ef;
+    border-radius: 11px;
+    font-size: 14px;
+    outline: none;
+    background: #fafaff;
+    transition: 0.3s;
+}
+
+input:focus, select:focus {
+    border-color: #7046d3;
+    box-shadow: 0 0 0 4px rgba(112, 70, 211, 0.12);
+    background: white;
+}
+
+#taskInput {
+    flex: 2;
+    min-width: 180px;
+}
+
+#category, #dueDate {
+    flex: 1;
+    min-width: 130px;
+}
+
+#addBtn {
+    background: linear-gradient(135deg, #7046d3, #268bd5);
+    color: white;
+    padding: 15px 22px;
+    box-shadow: 0 5px 15px rgba(91, 66, 190, 0.25);
+}
+
+/* =================================
+   BUTTONS
+================================= */
+
+button {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    filter: brightness(0.96);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+/* =================================
+   SEARCH
+================================= */
+
+.search-section {
+    margin: 25px 0;
+}
+
+#searchInput {
+    width: 100%;
+    padding: 16px;
+    border-radius: 12px;
+}
+
+/* =================================
+   TASK STATISTICS
+================================= */
+
+.task-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    text-align: center;
+    margin: 25px 0 30px;
+}
+
+.task-stats div {
+    padding: 27px 12px;
+    border-radius: 17px;
+    transition: 0.3s;
+}
+
+.task-stats div:nth-child(1) {
+    background: linear-gradient(135deg, #eee8ff, #e9e3ff);
+}
+
+.task-stats div:nth-child(2) {
+    background: linear-gradient(135deg, #fff0df, #ffead0);
+}
+
+.task-stats div:nth-child(3) {
+    background: linear-gradient(135deg, #e0f8eb, #d9f5e7);
+}
+
+.task-stats div:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.09);
+}
+
+.task-stats h3 {
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.task-stats div:nth-child(1) h3 {
+    color: #7046d3;
+}
+
+.task-stats div:nth-child(2) h3 {
+    color: #e58b24;
+}
+
+.task-stats div:nth-child(3) h3 {
+    color: #20a464;
+}
+
+.task-stats p {
+    color: #666;
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* =================================
+   FILTER BUTTONS
+================================= */
+
+.filters {
+    display: flex;
+    gap: 12px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: #f0edfa;
+    color: #59458b;
+    padding: 12px 23px;
+}
+
+.filter-btn:hover {
+    background: #e0d8fa;
+}
+
+.filter-btn.active {
+    background: linear-gradient(135deg, #7046d3, #3986d5);
+    color: white;
+    box-shadow: 0 4px 12px rgba(91, 66, 190, 0.2);
+}
+
+/* =================================
+   SECTION HEADINGS
+================================= */
+
+.container section h2 {
+    color: #30244b;
+    margin-bottom: 15px;
+}
+
+/* =================================
+   TASK LIST
+================================= */
+
+#taskList {
+    list-style: none;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 22px;
+    border: 1px solid #ece9f5;
+    border-left: 5px solid #7955d5;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    background: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.045);
+    animation: appear 0.35s ease;
+    cursor: grab;
+    transition: 0.3s;
+}
+
+.task-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(76, 50, 140, 0.12);
+}
+
+.task-item.completed {
+    border-left-color: #24b36b;
+    background: #f7fff9;
+}
+
+.task-item.dragging {
+    opacity: 0.4;
+}
+
+.task-info {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.task-info h3 {
+    font-size: 18px;
+    color: #30244b;
+    margin-bottom: 9px;
+}
+
+.task-info p {
+    font-size: 13px;
+    color: #777;
+    margin-top: 6px;
+}
+
+.task-item.completed .task-info h3 {
+    text-decoration: line-through;
+    color: #999;
+}
+
+/* =================================
+   TASK ACTION BUTTONS
+================================= */
+
+.task-actions {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.complete-btn {
+    background: #dcf8e8;
+    color: #16894b;
+}
+
+.edit-btn {
+    background: #fff0d6;
+    color: #b87513;
+}
+
+.delete-btn {
+    background: #ffe5e5;
+    color: #d43e48;
+}
+
+/* =================================
+   EMPTY MESSAGE
+================================= */
+
+#emptyMessage {
+    text-align: center;
+    color: #999;
+    padding: 30px;
+    font-size: 15px;
+}
+
+/* =================================
+   ABOUT PAGE
+================================= */
+
+.about-card {
+    background: linear-gradient(135deg, #ffffff, #f8f6ff);
+    border: 1px solid #eee9fa;
+    box-shadow: 0 5px 20px rgba(60, 40, 120, 0.06);
+}
+
+.feature {
+    transition: 0.3s;
+}
+
+.feature:hover {
+    transform: translateX(5px);
+    background: #ece5ff;
+}
+
+/* =================================
+   ANIMATIONS
+================================= */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 15px 10px;
+    }
+
+    .container {
+        padding: 23px 16px;
+        border-radius: 17px;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    .main-nav {
+        gap: 5px !important;
+    }
+
+    .main-nav a {
+        padding: 10px 12px !important;
+        font-size: 13px;
+    }
+
+    .task-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .task-form input,
+    .task-form select,
+    .task-form button {
+        width: 100%;
+    }
+
+    .task-stats {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
+    .task-stats div {
+        padding: 17px 5px;
+    }
+
+    .task-stats h3 {
+        font-size: 24px;
+    }
+
+    .task-stats p {
+        font-size: 11px;
+    }
+
+    .task-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .task-actions {
+        width: 100%;
+    }
+
+    .task-actions button {
+        flex: 1;
+    }
+
+    .progress-card {
+        padding: 18px !important;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .task-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .main-nav a {
+        padding: 9px !important;
+        font-size: 12px;
+    }
+}
